@@ -1,0 +1,28 @@
+services:
+  fake-printer:
+    image: python:3.12-slim
+    command:
+      - python
+      - -u
+      - -c
+      - |
+        import socket
+        server = socket.socket()
+        server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        server.bind(("0.0.0.0", 9100))
+        server.listen()
+        count = 0
+        while True:
+            client, _ = server.accept()
+            count += 1
+            size = 0
+            while True:
+                chunk = client.recv(65536)
+                if not chunk:
+                    break
+                size += len(chunk)
+            print(f"connection={count} bytes={size}", flush=True)
+            client.close()
+    expose:
+      - "9100"
+    restart: unless-stopped

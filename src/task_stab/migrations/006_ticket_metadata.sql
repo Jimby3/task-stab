@@ -1,0 +1,2 @@
+ALTER TABLE drafts ADD COLUMN due_date TEXT;
+ALTER TABLE drafts ADD COLUMN assignee TEXT;

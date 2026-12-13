@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Printer{% endblock %}
+{% block body %}
+<h1>Printer</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if saved %}<p class="ok" role="status">Saved. Tickets not yet printed need a new preview if the calibration changed. Nothing was printed.</p>{% endif %}
+<form method="post" action="/settings">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label for="host">Printer IP address</label>
+  <input id="host" name="host" value="{{ host }}" inputmode="decimal" required>
+  <label for="port">TCP port</label>
+  <input id="port" name="port" type="number" min="1" max="65535" value="{{ port }}" required>
+  <details>
+    <summary>Advanced</summary>
+    <p>Calibration <code>{{ cal.version }}</code>{% if cal.provisional %} is provisional and not yet measured on the printer{% endif %}.
+       Width {{ cal.width_px }} px and height {{ cal.height_px }} px are fixed until the printer is qualified.</p>
+    <label for="feed_lines">Feed before cut (lines, 0 to 255)</label>
+    <input id="feed_lines" name="feed_lines" type="number" min="0" max="255" value="{{ cal.feed_lines }}" required>
+    <p>A change applies to future print attempts. Saved images stay as they are.</p>
+  </details>
+  <button>Save</button>
+</form>
+{% endblock %}

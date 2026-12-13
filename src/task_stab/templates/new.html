@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}New ticket{% endblock %}
+{% block body %}
+<h1>New ticket</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/new">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="key" value="{{ key }}">
+  <label for="title">Title</label>
+  <input id="title" name="title" value="{{ title }}" required maxlength="200">
+  <label for="description">Description (optional)</label>
+  <textarea id="description" name="description" rows="4">{{ description }}</textarea>
+  <label for="due_date">Due date (optional)</label>
+  <input id="due_date" name="due_date" type="date" value="{{ due_date }}">
+  <label for="assignee">Assignee (optional)</label>
+  <input id="assignee" name="assignee" value="{{ assignee }}" maxlength="30">
+  <button>Save and preview</button>
+</form>
+{% endblock %}

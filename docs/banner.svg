@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="task-stab: A household ticket queue with a phone web app and a Discord bot front end.">
+  <rect width="1280" height="320" fill="#003399"/>
+  <rect width="1280" height="12" fill="#0855dd"/>
+  <text x="64" y="138" font-family="'Trebuchet MS', Tahoma, 'Segoe UI', sans-serif" font-size="84" font-weight="700" fill="#ffffff">task-stab</text>
+  <rect x="68" y="166" width="96" height="6" fill="#ffcc00"/>
+  <g font-family="Tahoma, 'Segoe UI', system-ui, sans-serif" font-size="30" fill="#ece9d8">
+    <text x="64" y="222">A household ticket queue with a phone web app and a Discord bot</text>
+    <text x="64" y="262">front end.</text>
+  </g>
+  <text x="1216" y="292" text-anchor="end" font-family="Tahoma, 'Segoe UI', system-ui, sans-serif" font-size="20" fill="#c8d8e8">jimmyohara.com</text>
+</svg>

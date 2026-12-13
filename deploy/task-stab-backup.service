@@ -1,0 +1,14 @@
+[Unit]
+Description=Create a consistent Task Stab SQLite backup
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+User=root
+EnvironmentFile=/opt/task-stab/compose.env
+WorkingDirectory=/opt/task-stab
+ExecStart=/usr/bin/docker compose --env-file /opt/task-stab/compose.env -f ${TASK_STAB_COMPOSE_FILE} run --rm --no-deps --user 10001:10001 --entrypoint python -v /var/backups/task-stab:/backups task-stab /app/scripts/backup.py --database /data/task-stab.db --directory /backups --keep 14
+
+[Install]
+WantedBy=multi-user.target

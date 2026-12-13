@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Tickets</h1>
+<p><a class="button" href="/new">New ticket</a></p>
+{% if not rows %}<p>No tickets yet.</p>{% endif %}
+<ul class="list">
+{% for r in rows %}
+  <li>
+    <a href="/drafts/{{ r.id }}">
+      <strong>{{ r.title or r.source }}</strong>
+      <span>{% if r.order_number %}#{{ r.order_number }}{% else %}no order number{% endif %}
+        · {{ r.state }}{% if r.job_state %} · print: {{ r.job_state }}{% endif %}</span>
+    </a>
+  </li>
+{% endfor %}
+</ul>
+{% if older %}<p><a class="button" href="/?before={{ older }}">Older</a></p>{% endif %}
+{% endblock %}

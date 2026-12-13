@@ -1,0 +1,42 @@
+name: ${TASK_STAB_PROJECT_NAME:-task-stab}
+
+services:
+  task-stab:
+    image: ${TASK_STAB_IMAGE:-task-stab:local}
+    build:
+      context: ${TASK_STAB_SOURCE_DIR:-.}
+    user: "10001:10001"
+    restart: unless-stopped
+    env_file:
+      - path: ${TASK_STAB_APP_ENV_FILE:-.env}
+        format: raw
+    volumes:
+      - task-stab-data:/data
+    ports:
+      - "127.0.0.1:${TASK_STAB_PORT:-8095}:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  worker:
+    image: ${TASK_STAB_IMAGE:-task-stab:local}
+    user: "10001:10001"
+    restart: unless-stopped
+    command: ["python", "-m", "task_stab.worker"]
+    env_file:
+      - path: ${TASK_STAB_APP_ENV_FILE:-.env}
+        format: raw
+    volumes:
+      - task-stab-data:/data
+
+volumes:
+  task-stab-data:
+    name: ${TASK_STAB_VOLUME_NAME:-task-stab-data}
+    driver: local

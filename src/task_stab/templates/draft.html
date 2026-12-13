@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Ticket{% endblock %}
+{% block body %}
+<h1>{{ d.title or "Incomplete draft" }}</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<p>{% if d.order_number %}Order #{{ d.order_number }} · {% endif %}revision {{ d.revision }} · {{ d.state }}</p>
+
+{% if snap %}
+<img class="ticket" src="/snapshots/{{ snap.id }}.png" alt="Ticket preview: {{ d.title }}" width="{{ snap.width }}" height="{{ snap.height }}">
+{% endif %}
+
+{% if d.state == "canceled" %}
+<p>This draft is canceled.</p>
+{% else %}
+<form method="post" action="/drafts/{{ d.id }}/edit">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="revision" value="{{ d.revision }}">
+  <label for="title">Title</label>
+  <input id="title" name="title" value="{{ d.title or '' }}" required maxlength="200">
+  <label for="description">Description (optional)</label>
+  <textarea id="description" name="description" rows="4">{{ d.description or '' }}</textarea>
+  <label for="due_date">Due date (optional)</label>
+  <input id="due_date" name="due_date" type="date" value="{{ d.due_date or '' }}">
+  <label for="assignee">Assignee (optional)</label>
+  <input id="assignee" name="assignee" value="{{ d.assignee or '' }}" maxlength="30">
+  <button>{% if d.state == "ready" %}Save correction{% else %}Save and preview{% endif %}</button>
+</form>
+
+{% if d.state == "ready" and snap %}
+<form method="post" action="/drafts/{{ d.id }}/print">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="revision" value="{{ d.revision }}">
+  <input type="hidden" name="snapshot" value="{{ snap.id }}">
+  <input type="hidden" name="key" value="{{ key }}">
+  <button class="primary">Print this ticket</button>
+</form>
+{% endif %}
+
+<form method="post" action="/drafts/{{ d.id }}/cancel">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="revision" value="{{ d.revision }}">
+  <button class="danger">Cancel draft</button>
+</form>
+{% endif %}
+
+{% if jobs %}
+<h2>Print status</h2>
+{% include "jobs.html" %}
+<p><a href="/drafts/{{ d.id }}">Refresh</a> · <a href="/snapshots/{{ snap.id }}">Ticket detail and reprint</a></p>
+{% endif %}
+{% endblock %}
